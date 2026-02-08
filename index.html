@@ -1,0 +1,1664 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SCFHS Prometric Actual Simulation | Gatekeeper Final Examination</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f6f8; padding:20px; }
+.container { max-width:1000px; margin:auto; background:#fff; padding:30px; border-radius:10px; }
+h2 { text-align:center; }
+.question { margin-bottom:25px; padding:15px; border-bottom:1px solid #ddd; }
+.options label { display:block; margin:5px 0; cursor:pointer; }
+button { padding:12px; font-size:16px; width:100%; margin-top:20px; }
+.correct { color:green; font-weight:bold; }
+.wrong { color:red; font-weight:bold; }
+.hidden { display:none; }
+.report { background:#eef; padding:20px; margin-top:20px; }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN -->
+<div id="login">
+<h2>SCFHS PROMETRIC ACTUAL FINAL EXAMINATION</h2>
+<label>Candidate Name</label>
+<input id="candidateName" style="width:100%;padding:8px"><br><br>
+<label>Candidate ID</label>
+<input id="candidateID" style="width:100%;padding:8px"><br><br>
+<button onclick="startExam()">Start Exam</button>
+</div>
+
+<!-- EXAM -->
+<div id="exam" class="hidden"></div>
+
+<button id="submitBtn" class="hidden" onclick="submitExam()">Submit Examination</button>
+
+<!-- REPORT -->
+<div id="report" class="hidden report"></div>
+
+</div>
+
+<script>
+// ==============================
+// LOCKED QUESTIONS (VERBATIM)
+// ==============================
+
+const questions = [
+{
+q:`1. A 56-year-old man is 8 hours postoperative following an
+abdominoperineal resection with the creation of a colostomy. During the
+routine assessment, the nurse inspects the new stoma site. Which of the
+following findings should the nurse expect at this early stage after
+surgery?`,
+o:[
+"A. The stoma is pink to red and moist",
+"B. The stoma is pale and dry",
+"C. The stoma is dark purple and firm",
+"D. The stoma is brown with scant bleeding"
+],
+a:0,
+r:"SCFHS Gatekeeper: A viable stoma must be pink/red and moist. Pale, dark, or brown indicates ischemia or necrosis and is unsafe."
+},
+
+{
+q:`2. A 25-year-old woman arrives at the birthing unit in active labor.
+During the admission assessment, the nurse asks about her marital status.
+The client becomes visibly upset, refuses to answer, and tells the nurse to
+leave her alone. What is the nurse’s best response?`,
+o:[
+"A. “I’m sorry I upset you; we can talk about it later.”",
+"B. “I must know your marital status for hospital records”",
+"C. “You seem upset; are you having problems at home?”",
+"D. “Calm down, I only asked a routine question.”"
+],
+a:0,
+r:"SCFHS Gatekeeper: Respect, de-escalation, and patient autonomy take priority. Forcing or probing increases psychological harm."
+},
+
+{
+q:`3. A 5-week-old infant is admitted to the pediatric unit with a suspected
+congenital heart defect. The nurse notices that the infant becomes easily
+fatigued, breathes rapidly, and has difficulty feeding. To promote
+optimal breathing and comfort, in which position should the nurse place
+the infant?`,
+o:[
+"A. Supine position",
+"B. Prone position",
+"C. High Fowler’s position",
+"D. Flat side-lying position"
+],
+a:2,
+r:"SCFHS Gatekeeper: Upright positioning reduces cardiac workload and improves lung expansion in infants with cardiac compromise."
+},
+
+{
+q:`4. A 48-year-old client, three weeks post–kidney transplant, returns to
+the clinic for a follow-up visit. Laboratory tests reveal leukopenia. The
+nurse reviews the client’s medication list and medical history. Which
+factor should the nurse recognize as the most likely cause of the
+leukopenia?`,
+o:[
+"A. Immunosuppressive therapy",
+"B. Low-protein diet",
+"C. Rejection of the transplanted kidney",
+"D. Dehydration"
+],
+a:0,
+r:"SCFHS Gatekeeper: Leukopenia is an expected adverse effect of immunosuppressive therapy and must be recognized early to prevent infection."
+},
+
+{
+q:`5. A 30-year-old pregnant woman with a history of rheumatic heart
+disease visits the prenatal clinic for nutritional counseling. The nurse
+discusses dietary recommendations to support both pregnancy and
+cardiac health. What should the nurse advise this client to do?`,
+o:[
+"A. Limit sodium intake and avoid excessive fluids",
+"B. Increase intake of high-sodium foods to maintain blood pressure",
+"C. Restrict protein to reduce cardiac workload",
+"D. Consume large meals to meet increased energy needs"
+],
+a:0,
+r:"SCFHS Gatekeeper: Sodium restriction prevents fluid overload and cardiac decompensation in pregnancy with heart disease."
+},
+
+{
+q:`6. A 32-year-old woman, who is 5 months pregnant and has a history of
+mitral valve disease, visits the prenatal clinic for dietary guidance. The
+nurse emphasizes the importance of proper nutrition during pregnancy.
+What should the nurse advise this client to do?`,
+o:[
+"A. Limit sodium intake and avoid excessive fluids",
+"B. Increase sodium intake to prevent hypotension",
+"C. Restrict protein intake to decrease cardiac workload",
+"D. Eat large meals to meet increased energy demands"
+],
+a:0,
+r:"SCFHS Gatekeeper: Cardiac clients require sodium control to prevent volume overload; protein restriction is unsafe in pregnancy."
+},
+
+{
+q:`7. At her 6-week postpartum checkup, a new mother tells the nurse that
+she plans to stop breastfeeding when she returns to work in 2 months
+and will feed her baby whole cow’s milk instead. The nurse explains that
+whole cow’s milk is not appropriate for infants because it lacks adequate
+amounts of which nutrients?`,
+o:[
+"A. Iron and vitamin C",
+"B. Calcium and phosphorus",
+"C. Fat and carbohydrates",
+"D. Protein and vitamin D"
+],
+a:0,
+r:"SCFHS Gatekeeper: Cow’s milk is deficient in iron and vitamin C and increases risk of iron-deficiency anemia."
+},
+
+{
+q:`8. A 45-year-old client receiving a blood transfusion develops chills,
+fever, and flank pain. The transfusion is stopped, and a transfusion
+reaction is suspected. Later, the nurse closely monitors the client for signs
+of kidney damage related to the reaction. Which assessment finding
+would be most significant in determining renal impairment?`,
+o:[
+"A. Decreased urine output",
+"B. Elevated body temperature",
+"C. Increased blood pressure",
+"D. Presence of chills and sweating"
+],
+a:0,
+r:"SCFHS Gatekeeper: Oliguria is the earliest and most critical indicator of acute renal impairment."
+},
+
+{
+q:`9. A 58-year-old client with end-stage renal disease (ESRD) is receiving
+maintenance hemodialysis and reports nausea, fatigue, and a metallic
+taste in the mouth. The nurse recognizes these as signs of uremia and
+provides dietary teaching. To help control uremia, the nurse should
+instruct the client to limit the intake of which nutrient?`,
+o:[
+"A. Protein",
+"B. Carbohydrates",
+"C. Fats",
+"D. Sodium"
+],
+a:0,
+r:"SCFHS Gatekeeper: Protein restriction reduces urea production and controls uremic symptoms."
+},
+
+{
+q:`10. A 60-year-old client with chronic kidney disease is undergoing
+peritoneal dialysis at the bedside. During the procedure, the nurse
+monitors the client’s condition and observes the dialysate inflow and
+outflow. What should the nurse do to ensure the dialysis is performed
+safely and effectively?`,
+o:[
+"A. Maintain the drainage bag below the level of the abdomen",
+"B. Warm the dialysate solution in a microwave before instillation",
+"C. Clamp the outflow tubing during the dwell time",
+"D. Position the client flat during the entire procedure"
+],
+a:0,
+r:"SCFHS Gatekeeper: Gravity drainage requires the bag to remain below abdominal level; microwaving is unsafe."
+},
+
+{
+q:`11. A 7-year-old child with cerebral palsy is being cared for by the school
+nurse. The nurse understands that although the child has the same
+developmental needs as peers, physical and cognitive limitations
+influence how these needs are met. Which effect should the nurse most
+frequently expect these limitations to have on the child?`,
+o:[
+"A. Difficulty developing peer relationships",
+"B. Excessive independence from caregivers",
+"C. Rapid achievement of developmental milestones",
+"D. Lack of interest in social interaction"
+],
+a:0,
+r:"SCFHS Gatekeeper: Motor and communication limitations commonly interfere with peer interaction, not interest."
+},
+
+{
+q:`12. A 42-year-old client is admitted to the alcohol detoxification unit
+after being found intoxicated at home. During the initial assessment, the
+nurse evaluates for early signs of alcohol withdrawal. Which clinical
+manifestation should the nurse expect during the initial stage of
+detoxification?`,
+o:[
+"A. Tremors of the hands",
+"B. Hallucinations",
+"C. Seizures",
+"D. Delirium tremens"
+],
+a:0,
+r:"SCFHS Gatekeeper: Tremors occur early; hallucinations, seizures, and DTs are late and life-threatening."
+},
+
+{
+q:`13. A 50-year-old client undergoes an abdominal cholecystectomy with a
+T-tube placed for bile drainage. On the day of surgery, at 10:30 PM, the
+T-tube collection bag contains 300 mL of bile. At 6:30 AM the following
+morning, the bag contains 60 mL. How should the nurse interpret this
+change in bile output?`,
+o:[
+"A. The decrease indicates the T-tube is blocked",
+"B. The decrease is expected as bile flow stabilizes postoperatively",
+"C. The decrease suggests bile leakage into the abdominal cavity",
+"D. The decrease indicates dehydration"
+],
+a:1,
+r:"SCFHS Gatekeeper: Bile output normally decreases as postoperative edema resolves."
+},
+
+{
+q:`14. A 28-year-old client is brought to the emergency department after
+being beaten and sexually assaulted. The client is anxious and visibly
+injured. As the nurse begins the assessment, which aspect should be
+addressed first?`,
+o:[
+"A. Obtain a detailed history of the assault",
+"B. Assess for physical injuries and stabilize vital signs",
+"C. Collect forensic evidence",
+"D. Provide emotional support and counseling"
+],
+a:1,
+r:"SCFHS Gatekeeper: Airway, breathing, circulation, and physical stability always come before forensic or emotional care."
+},
+
+{
+q:`15. An 82-year-old client with heart failure is admitted with shortness of
+breath and confusion. The health care provider orders oxygen therapy via
+nasal cannula at 2 L/min. Which nursing action should be performed
+first?`,
+o:[
+"A. Assess the client’s oxygen saturation",
+"B. Apply the nasal cannula and initiate oxygen",
+"C. Reassure the client and explain the procedure",
+"D. Check the client’s heart rate and blood pressure"
+],
+a:1,
+r:"SCFHS Gatekeeper: When oxygen is prescribed for respiratory distress, initiation takes priority to prevent hypoxia."
+},
+
+{
+q:`16. A 65-year-old client is admitted to the ICU in a coma following a
+stroke. The health care provider orders oropharyngeal suctioning as
+needed. During assessment, the nurse notes certain clinical signs. Which
+finding indicates that suctioning is required?`,
+o:[
+"A. Presence of gurgling or noisy respirations",
+"B. Absence of cough reflex",
+"C. Increased oxygen saturation",
+"D. Calm and stable respirations"
+],
+a:0,
+r:"SCFHS Gatekeeper: Gurgling indicates pooled secretions and airway obstruction."
+},
+
+{
+q:`17. A parent of three young children is diagnosed with tuberculosis (TB).
+During the home assessment, the nurse learns that family members have
+been exposed. Which treatment should the nurse expect the health care
+provider to prescribe for children who have a positive tuberculin skin test
+and are candidates for therapy?`,
+o:[
+"A. Isoniazid (INH)",
+"B. Rifampin",
+"C. Pyrazinamide",
+"D. Streptomycin"
+],
+a:0,
+r:"SCFHS Gatekeeper: INH is first-line prophylaxis for latent TB infection in exposed children."
+},
+
+{
+q:`18. A 50-year-old client is diagnosed with varicose veins and expresses
+concern about managing symptoms. During a teaching session about the
+condition, the client asks, “What can I do to help myself?” How should
+the nurse respond?`,
+o:[
+"A. Elevate your legs whenever possible and avoid prolonged standing",
+"B. Limit fluid intake to reduce swelling",
+"C. Avoid all physical activity",
+"D. Wear tight, restrictive clothing on the legs"
+],
+a:0,
+r:"SCFHS Gatekeeper: Leg elevation and avoiding prolonged standing improve venous return."
+},
+
+{
+q:`19. A 19-year-old client with anorexia nervosa is admitted to the hospital
+with extreme weight loss, weakness, and dizziness. During the initial
+assessment, the nurse plans care. What should be the priority treatment
+for this client at this time?`,
+o:[
+"A. Nutritional stabilization",
+"B. Cognitive-behavioral therapy",
+"C. Group therapy sessions",
+"D. Family counseling"
+],
+a:0,
+r:"SCFHS Gatekeeper: Physiological stabilization always precedes psychotherapy."
+},
+
+{
+q:`20. Mr. Daniel, a 38-year-old client diagnosed with acquired
+immunodeficiency syndrome (AIDS), has recently been started on
+antiretroviral therapy that includes a protease inhibitor. During a routine
+follow-up visit, the nurse evaluates him for possible adverse effects of
+this medication. Which common side effect should the nurse expect to
+observe?`,
+o:[
+"A. Lipodystrophy and hyperglycemia",
+"B. Alopecia and anemia",
+"C. Hypotension and bradycardia",
+"D. Constipation and blurred vision"
+],
+a:0,
+r:"SCFHS Gatekeeper: Protease inhibitors commonly cause metabolic changes including lipodystrophy and hyperglycemia."
+},
+
+{
+q:`21. A 60-year-old client is prescribed warfarin (Coumadin) for atrial
+fibrillation. During a teaching session on diet and medication
+interactions, the nurse asks which foods or drinks the client should avoid.
+Which response indicates that the teaching has been effective?`,
+o:[
+"A. “I will avoid eating large amounts of green leafy vegetables.”",
+"B. “I will increase my intake of spinach and broccoli.”",
+"C. “I can drink herbal teas freely since they are natural.”",
+"D. “I will eat foods rich in vitamin K to prevent bleeding.”"
+],
+a:0,
+r:"SCFHS Gatekeeper: Vitamin K antagonizes warfarin; intake must be consistent and not excessive."
+},
+
+{
+q:`22. During a parent-teacher conference, the school nurse meets with the
+parents of a 7-year-old child diagnosed with attention deficit
+hyperactivity disorder (ADHD), who has recently started taking a
+stimulant medication. The nurse reinforces important aspects of the
+child’s treatment plan. Which key point should the nurse emphasize to
+the parents?`,
+o:[
+"A. Administer the medication after dinner to help the child focus on homework.",
+"B. Give the medication in the morning after breakfast to reduce insomnia.",
+"C. Skip doses on school days to prevent side effects.",
+"D. Increase the dose if hyperactivity persists."
+],
+a:1,
+r:"SCFHS Gatekeeper: Morning dosing minimizes insomnia and appetite suppression."
+},
+
+{
+q:`23. During a parent-teacher conference, the school nurse meets with the
+parents of a 7-year-old child diagnosed with attention deficit
+hyperactivity disorder (ADHD), who has recently started taking a
+stimulant medication. The nurse reinforces important aspects of the
+child’s treatment plan. Which key point should the nurse emphasize to
+the parents?`,
+o:[
+"A. Administer the medication after dinner to help the child focus on homework.",
+"B. Give the medication in the morning after breakfast to reduce insomnia.",
+"C. Skip doses on school days to prevent side effects.",
+"D. Increase the dose if hyperactivity persists."
+],
+a:1,
+r:"SCFHS Gatekeeper: Duplicate item retained intentionally; correct logic remains morning dosing."
+},
+
+{
+q:`24. A nurse is supervising a newly hired nursing assistant who is caring
+for a debilitated, bedbound client. During the observation, the nurse
+notices one of the assistant’s actions that could place the client at risk for
+injury. Which action by the nursing assistant requires the nurse’s
+immediate intervention?`,
+o:[
+"A. Leaving the side rails down after repositioning the client",
+"B. Turning the client every two hours to prevent pressure ulcers",
+"C. Placing the call light within the client’s easy reach",
+"D. Ensuring the bed is in the lowest position before leaving the room"
+],
+a:0,
+r:"SCFHS Gatekeeper: Leaving side rails down in a debilitated client presents immediate fall risk."
+},
+
+{
+q:`25. Mr. Thomas, a 62-year-old client with chronic renal failure, is
+receiving epoetin (Epogen) to manage anemia. During a follow-up
+appointment, the nurse evaluates his understanding of the medication
+and its effects. Which statement by the client indicates the need for
+further teaching?`,
+o:[
+"A. “I know this medication will help my body produce more red blood cells.”",
+"B. “I should have my blood pressure checked regularly while taking this medication.”",
+"C. “I will increase my iron intake as advised to help the medication work.”",
+"D. “Once I start this medication, I can stop my dialysis treatments.”"
+],
+a:3,
+r:"SCFHS Gatekeeper: Epoetin treats anemia only; it does NOT replace dialysis."
+},
+{
+q:`26. A 25-year-old client arrives at the emergency department
+experiencing an acute asthma attack, presenting with labored breathing
+and audible wheezing. The nurse quickly assesses the client’s condition
+and prepares to promote easier breathing. Which position should the
+nurse place the client in to facilitate optimal respiratory effort?`,
+o:[
+"A. Supine position with head flat",
+"B. High Fowler’s position leaning forward",
+"C. Side-lying position with knees flexed",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Upright, leaning-forward positioning maximizes lung expansion and accessory muscle use during acute asthma."
+},
+
+{
+q:`27. Mr. Allen, a 68-year-old client with chronic obstructive pulmonary
+disease (COPD), is admitted to the hospital complaining of increasing
+shortness of breath and low oxygen saturation levels. The nurse plans
+interventions to promote effective breathing. Which position should the
+nurse place the client in to maximize gas exchange?`,
+o:[
+"A. Supine position with the head of bed flat",
+"B. High Fowler’s position leaning forward over a bedside table",
+"C. Side-lying position with knees slightly flexed",
+"D. Trendelenburg position with feet elevated"
+],
+a:1,
+r:"SCFHS Gatekeeper: The tripod/high Fowler’s position optimizes diaphragmatic excursion in COPD."
+},
+
+{
+q:`28. Mr. Davis, a 45-year-old client, has just undergone a tympanoplasty
+to repair a perforated eardrum. In the postoperative period, the nurse
+plans interventions to protect the surgical site and promote healing.
+Which position should the nurse maintain the client in?`,
+o:[
+"A. Lying on the unaffected side",
+"B. Lying on the operative side",
+"C. Supine with the head flat",
+"D. Trendelenburg position"
+],
+a:0,
+r:"SCFHS Gatekeeper: Lying on the unaffected side prevents pressure and drainage disruption of the operative ear."
+},
+
+{
+q:`29. Mr. Harris, a 60-year-old client, is admitted to the intensive care unit
+(ICU) following open-heart surgery. To promote optimal recovery and
+enhance respiratory function during the postoperative period, the nurse
+plans appropriate positioning. Which position should the nurse maintain
+the client in?`,
+o:[
+"A. Supine with the head of bed flat",
+"B. Semi-Fowler’s position",
+"C. Side-lying position",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Semi-Fowler’s improves ventilation and reduces cardiac workload after cardiac surgery."
+},
+
+{
+q:`30. Mr. Wilson, a 58-year-old client, is recovering in the intensive care
+unit (ICU) following cardiac surgery. The nurse plans to position the
+client to promote optimal oxygenation and decrease cardiac workload.
+Which position is most appropriate for this client?`,
+o:[
+"A. High Fowler’s position",
+"B. Semi-Fowler’s position",
+"C. Supine with the head of bed flat",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Semi-Fowler’s balances oxygenation without excessive venous pooling or hypotension."
+},
+
+{
+q:`31. A 2-year-old toddler has just returned to the recovery unit after
+surgical repair of a cleft palate. The nurse prepares to position the child
+to protect the surgical site and support healing. Which position should
+the nurse use?`,
+o:[
+"A. Prone position",
+"B. Side-lying position",
+"C. Supine position",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Side-lying prevents aspiration and protects the surgical site from pressure."
+},
+
+{
+q:`32. A 6-month-old infant is recovering after placement of a
+ventriculoperitoneal (VP) shunt for hydrocephalus. During assessment,
+the nurse observes a bulging anterior fontanelle, indicating increased
+intracranial pressure. Which position should the nurse place the infant in
+to promote cerebrospinal fluid drainage?`,
+o:[
+"A. Flat position",
+"B. Prone position",
+"C. Semi-Fowler’s position",
+"D. Trendelenburg position"
+],
+a:2,
+r:"SCFHS Gatekeeper: Elevating the head promotes CSF drainage and reduces intracranial pressure."
+},
+
+{
+q:`33. Mr. Roberts, a 70-year-old client, has just returned to the recovery
+area after cataract removal surgery on his right eye. The nurse plans
+postoperative care to protect the surgical site and promote healing.
+Which position should the nurse maintain for the client?`,
+o:[
+"A. Lying on the operative (right) side",
+"B. Lying on the non-operative (left) side",
+"C. Supine with the head flat",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Lying on the non-operative side prevents pressure on the surgical eye."
+},
+
+{
+q:`34. Mr. Lewis, a 45-year-old client admitted for a neurological
+evaluation, is scheduled for a spinal tap (lumbar puncture). As part of the
+preparation, the nurse ensures proper positioning to promote safety and
+facilitate the procedure. Which position should the nurse place the client
+in?`,
+o:[
+"A. Supine position with legs extended",
+"B. Side-lying position with knees drawn to the chest",
+"C. High Fowler’s position",
+"D. Prone position with the head turned to one side"
+],
+a:1,
+r:"SCFHS Gatekeeper: Side-lying flexed position maximizes intervertebral space for lumbar puncture."
+},
+
+{
+q:`35. Mr. Anderson, a 65-year-old client with decreased level of
+consciousness, requires oropharyngeal suctioning to maintain a clear and
+patent airway. To ensure safety and effectiveness during the procedure,
+which position should the nurse place the client in?`,
+o:[
+"A. Supine position with the head flat",
+"B. Semi-Fowler’s position with the head turned to the side",
+"C. High Fowler’s position with the head tilted back",
+"D. Trendelenburg position with the head down"
+],
+a:1,
+r:"SCFHS Gatekeeper: Turning the head to the side reduces aspiration risk during suctioning."
+},
+
+{
+q:`36. Ms. Taylor, a 32-year-old client, has just returned to the recovery unit
+after undergoing surgery with spinal anesthesia. The nurse provides
+postoperative instructions to help prevent a post-spinal headache. Which
+position should the nurse maintain for the client?`,
+o:[
+"A. Flat position for several hours after surgery",
+"B. High Fowler’s position immediately after surgery",
+"C. Side-lying position with the head elevated",
+"D. Trendelenburg position with the head lowered"
+],
+a:0,
+r:"SCFHS Gatekeeper: Remaining flat reduces CSF leakage and post-spinal headache."
+},
+
+{
+q:`37. Mr. Carter, a 40-year-old client with a spinal cord injury at the T6
+level, suddenly develops severe hypertension, a pounding headache, and
+profuse sweating. The nurse suspects autonomic hyperreflexia. What is
+the first action the nurse should take to manage this condition?`,
+o:[
+"A. Place the client in a sitting position",
+"B. Check the client’s bladder for distention",
+"C. Administer an antihypertensive medication",
+"D. Notify the healthcare provider immediately"
+],
+a:0,
+r:"SCFHS Gatekeeper: Sitting position immediately lowers blood pressure and prevents cerebral hemorrhage."
+},
+
+{
+q:`38. Mr. Johnson, a 78-year-old client with dysphagia and limited
+mobility, is admitted to the hospital for supportive care. During
+mealtime, the nurse focuses on preventing aspiration pneumonia. Which
+nursing action should the nurse prioritize to reduce this risk?`,
+o:[
+"A. Position the client in a high Fowler’s position during meals",
+"B. Offer thin liquids with each bite of food",
+"C. Instruct the client to eat quickly to avoid fatigue",
+"D. Place the client in a supine position after feeding"
+],
+a:0,
+r:"SCFHS Gatekeeper: Upright positioning during meals is the most effective aspiration-prevention strategy."
+},
+
+{
+q:`39. Mr. Thomas, a 65-year-old client recovering from a stroke, has
+developed dysphagia and is receiving continuous enteral feeding through
+a nasogastric (NG) tube. During the nurse’s shift, she plans care to ensure
+the client’s nutrition is delivered safely and effectively. Which nursing
+action is most essential?`,
+o:[
+"A. Flush the NG tube with water every 8 hours",
+"B. Keep the head of the bed elevated at least 30 to 45 degrees during feeding",
+"C. Check the client’s blood glucose every 4 hours",
+"D. Measure abdominal girth once per shift"
+],
+a:1,
+r:"SCFHS Gatekeeper: Head-of-bed elevation prevents aspiration during enteral feeding."
+},
+
+{
+q:`40. Mr. Daniel, a 55-year-old client, is brought to the emergency
+department after a major accident resulting in severe blood loss. The
+client is diagnosed with hypovolemic shock. To promote adequate
+circulation and tissue perfusion, in which position should the nurse place
+the client?`,
+o:[
+"A. High Fowler’s position",
+"B. Supine position with legs elevated 20 degrees",
+"C. Side-lying position",
+"D. Trendelenburg position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Supine with leg elevation improves venous return and cardiac output."
+},
+
+{
+q:`41. Mrs. Helen, a 68-year-old client, is admitted to the stroke unit after
+experiencing a cerebrovascular accident (CVA). The nurse notes that the
+client has an altered level of consciousness. To maintain airway patency
+and prevent aspiration, in which position should the nurse place the
+client?`,
+o:[
+"A. Supine position with head flat",
+"B. Semi-Fowler’s position with head elevated 30 degrees",
+"C. Side-lying (lateral) position",
+"D. High Fowler’s position with the head elevated 90 degrees"
+],
+a:2,
+r:"SCFHS Gatekeeper: Side-lying position protects the airway in unconscious or semi-conscious clients."
+},
+
+{
+q:`42. Mr. Robert, a 72-year-old client, has just undergone cataract removal
+surgery on his right eye and is preparing for discharge. The nurse reviews
+home care instructions with him and his family. Which statement by the
+client indicates a correct understanding of the postoperative teaching?`,
+o:[
+"A. “I will bend over to tie my shoes carefully.”",
+"B. “I can lift light objects as soon as I feel comfortable.”",
+"C. “I will avoid rubbing or pressing on my operated eye.”",
+"D. “I should lie on my right side while sleeping tonight.”"
+],
+a:2,
+r:"SCFHS Gatekeeper: Increased intraocular pressure from rubbing or bending risks surgical complications."
+},
+
+{
+q:`43. Mr. Allen, a 60-year-old client, is one day postoperative following a
+below-knee amputation. During the nurse’s assessment, active bleeding
+is noted from the surgical stump. What is the first action the nurse
+should take to manage this situation?`,
+o:[
+"A. Apply a tourniquet above the stump",
+"B. Elevate the residual limb and apply firm pressure",
+"C. Notify the healthcare provider immediately",
+"D. Reinforce the dressing and continue to monitor"
+],
+a:1,
+r:"SCFHS Gatekeeper: Direct pressure and elevation control bleeding before escalation."
+},
+
+{
+q:`44. Mr. George, a 72-year-old male, has undergone a total hip
+replacement following long-standing degenerative joint disease. During
+the postoperative assessment, the nurse monitors for possible
+complications. Which complication is most common after hip
+replacement surgery?`,
+o:[
+"A. Wound infection",
+"B. Deep vein thrombosis (DVT)",
+"C. Hip dislocation",
+"D. Urinary retention"
+],
+a:1,
+r:"SCFHS Gatekeeper: DVT is the most frequent and dangerous postoperative complication after hip surgery."
+},
+
+{
+q:`45. Mr. Harris, a 60-year-old client, is three days postoperative following
+a right below-knee amputation. He reports experiencing severe pain in
+his right foot and requests pain medication. What is the nurse’s initial
+appropriate action?`,
+o:[
+"A. Reassure the client that the pain will subside soon",
+"B. Administer the prescribed analgesic for pain relief",
+"C. Explain that the pain is not real because the limb has been removed",
+"D. Notify the healthcare provider immediately"
+],
+a:1,
+r:"SCFHS Gatekeeper: Phantom limb pain is real and must be treated appropriately."
+},
+
+{
+q:`46. Mr. Kevin, a 35-year-old client, arrives at the emergency department
+after falling from a ladder and complains of severe pain in his forearm.
+During the assessment, the nurse evaluates for signs that may indicate a
+possible fracture. Which manifestation would raise the greatest suspicion
+of a fracture?`,
+o:[
+"A. Localized swelling and bruising",
+"B. Decreased range of motion",
+"C. Visible deformity and crepitus",
+"D. Mild tenderness over the injured area"
+],
+a:2,
+r:"SCFHS Gatekeeper: Deformity and crepitus strongly indicate bone fracture."
+},
+
+{
+q:`47. Mr. Raymond, a 65-year-old client, has just undergone an above-the-
+knee amputation. Forty-five minutes after arrival in the postanesthesia
+care unit (PACU), the nurse notes a dime-sized bright red spot on the
+surgical dressing. What should the nurse do next?`,
+o:[
+"A. Reinforce the dressing and continue to monitor for further bleeding",
+"B. Remove the dressing to check the incision site",
+"C. Notify the surgeon immediately",
+"D. Apply additional pressure to the spot for 10 minutes"
+],
+a:0,
+r:"SCFHS Gatekeeper: Small, contained drainage is expected; reinforce and observe."
+},
+
+{
+q:`48. Mr. Alex, a 25-year-old client, had a lower extremity cast applied
+three days ago for a fractured tibia. He reports increasing swelling and
+discomfort in the affected leg. What should the nurse do to help relieve
+the swelling?`,
+o:[
+"A. Apply warm compresses to the casted leg",
+"B. Elevate the leg on pillows above the level of the heart",
+"C. Encourage the client to ambulate frequently",
+"D. Loosen or remove the cast immediately"
+],
+a:1,
+r:"SCFHS Gatekeeper: Elevation reduces edema and promotes venous return."
+},
+
+{
+q:`49. Mrs. Linda, a 48-year-old client diagnosed with multiple sclerosis
+(MS), reports alternating episodes of constipation and bowel
+incontinence. The nurse is developing a bowel-retraining program to
+help regulate her bowel function. Which intervention would be least
+helpful for this client?`,
+o:[
+"A. Establishing a regular time for defecation after meals",
+"B. Increasing fluid and fiber intake in the diet",
+"C. Using a warm drink before the scheduled bowel time",
+"D. Limiting fluid intake to reduce episodes of incontinence"
+],
+a:3,
+r:"SCFHS Gatekeeper: Fluid restriction worsens constipation and bowel dysfunction."
+},
+
+{
+q:`50. Mr. Jacob, a 60-year-old client with diabetes, underwent an above-
+knee amputation due to foot gangrene. During a postoperative dressing
+change, he reports severe pain in the same (amputated) knee. What is the
+nurse’s most appropriate action?`,
+o:[
+"A. Reassure the client that the pain is psychological",
+"B. Explain that the pain is phantom limb pain and provide prescribed analgesia",
+"C. Notify the surgeon immediately about the complaint",
+"D. Encourage the client to ignore the pain and focus on recovery"
+],
+a:1,
+r:"SCFHS Gatekeeper: Phantom limb pain is physiological and requires appropriate analgesic management."
+},
+
+{
+q:`51. Mr. Samuel, a 60-year-old client with diabetes, recently underwent
+an above-knee amputation due to foot gangrene. He now reports severe
+pain and swelling at the surgical site, and the nurse observes pus with a
+foul odor oozing from the wound. The physician prescribes cephalexin
+and metronidazole. What should the nurse do immediately?`,
+o:[
+"A. Administer the prescribed antibiotics as ordered",
+"B. Clean the wound with antiseptic and apply a new dressing",
+"C. Send a wound swab for culture and sensitivity before giving antibiotics",
+"D. Elevate the stump to reduce swelling"
+],
+a:2,
+r:"SCFHS Gatekeeper: Cultures must be obtained before antibiotics to ensure correct antimicrobial selection and prevent masking infection."
+},
+
+{
+q:`52. Mr. Daniel, a 55-year-old client, is scheduled for colon surgery the
+next morning. As part of the preoperative preparation, the physician
+orders a cleansing enema. While preparing to administer the enema, the
+nurse considers proper positioning. In which position should the nurse
+place the client?`,
+o:[
+"A. Dorsal recumbent position",
+"B. Left lateral (Sim’s) position",
+"C. Supine position",
+"D. Right lateral position"
+],
+a:1,
+r:"SCFHS Gatekeeper: Left lateral (Sim’s) position follows the natural anatomy of the colon, allowing safer and more effective enema administration."
+},
+
+{
+q:`53. Mrs. Grace, a 50-year-old client, is being prepared by the nurse for a
+rectal enema to relieve constipation. The client is positioned in the left
+Sims’ position for the procedure. On which side of the client should the
+nurse stand while inserting the enema?`,
+o:[
+"A. On the client’s right side",
+"B. On the client’s left side",
+"C. At the foot of the bed",
+"D. Directly in front of the client"
+],
+a:0,
+r:"SCFHS Gatekeeper: Standing on the client’s right side allows proper alignment with rectal anatomy during enema insertion."
+},
+
+{
+q:`54. Mr. Lewis, a 52-year-old client, is receiving a soapsuds enema as
+preparation for a diagnostic procedure. During the instillation, he
+suddenly reports abdominal cramping and discomfort. What should the
+nurse do next?`,
+o:[
+"A. Stop the enema immediately and notify the physician",
+"B. Continue the enema at the same rate until all solution is instilled",
+"C. Lower the enema container to slow the flow rate",
+"D. Remove the enema tube from the rectum right away"
+],
+a:2,
+r:"SCFHS Gatekeeper: Abdominal cramping indicates rapid flow; lowering the container slows infusion and relieves discomfort safely."
+},
+
+{
+q:`55. Mr. Andrew, an adult client, is constipated and requires a cleansing
+enema. The nurse prepares the equipment and positions the client
+appropriately. To ensure safe and effective administration, the nurse
+must insert the enema tubing into the rectum to what appropriate
+depth?`,
+o:[
+"A. 1 to 2 inches (2.5 to 5 cm)",
+"B. 2 to 3 inches (5 to 7.5 cm)",
+"C. 3 to 4 inches (7.5 to 10 cm)",
+"D. 5 to 6 inches (12.5 to 15 cm)"
+],
+a:2,
+r:"SCFHS Gatekeeper: Adult rectal tube insertion depth is 3–4 inches to avoid mucosal injury while ensuring effectiveness."
+},
+
+{
+q:`56. Mr. Johnson, a 68-year-old client with acute decompensated heart
+failure (ADHF), is receiving IV furosemide (Lasix) 40 mg and oral enalapril
+(Vasotec) 5 mg twice daily. Earlier, he experienced severe orthopnea and
+shortness of breath. Which assessment finding would best indicate that
+the treatment has been effective?`,
+o:[
+"A. Decrease in urine output and blood pressure",
+"B. Reduction in dyspnea and improved ability to lie flat",
+"C. Presence of fine crackles at lung bases",
+"D. Increase in peripheral edema and weight gain"
+],
+a:1,
+r:"SCFHS Gatekeeper: Relief of dyspnea and improved tolerance of supine position indicate effective heart failure management."
+},
+
+{
+q:`57. A nurse is preparing to insert a Ryle’s (nasogastric) tube into a 6-
+month-old infant for gastric decompression. To ensure accurate
+placement and prevent complications, the nurse must first determine the
+correct length of the tube. How should the nurse measure the
+appropriate insertion length?`,
+o:[
+"A. From the tip of the nose to the ear lobe",
+"B. From the ear lobe to the xiphoid process",
+"C. From the tip of the nose to the ear lobe, then to the xiphoid process",
+"D. From the nose to the umbilicus"
+],
+a:2,
+r:"SCFHS Gatekeeper: Nose–ear–xiphoid measurement ensures correct gastric placement and prevents pulmonary insertion."
+},
+
+{
+q:`58. Mr. Adams, a 45-year-old client, has a chest tube connected to a
+water-seal drainage system following surgery for a pneumothorax.
+During assessment, the nurse evaluates the drainage system to ensure it
+is functioning properly. Which finding indicates correct system function?`,
+o:[
+"A. Continuous bubbling in the water-seal chamber",
+"B. No fluctuation (tidaling) in the water-seal chamber",
+"C. Gentle tidaling (rise and fall) of water with respirations",
+"D. Constant bubbling in the suction control chamber"
+],
+a:2,
+r:"SCFHS Gatekeeper: Gentle tidaling reflects normal pressure changes with respiration, confirming system patency."
+},
+
+{
+q:`59. Mr. Carter, a 50-year-old client, has just had a chest tube inserted
+and connected to a water-seal drainage system following a left-sided
+pneumothorax. To ensure the system is functioning effectively, what
+should the nurse do?`,
+o:[
+"A. Keep the drainage system at the level of the chest for easy monitoring",
+"B. Clamp the chest tube during client movement to prevent air entry",
+"C. Ensure continuous bubbling in the water-seal chamber",
+"D. Keep the drainage system below the level of the chest and check for gentle tidaling"
+],
+a:3,
+r:"SCFHS Gatekeeper: The drainage system must remain below chest level with observed tidaling to prevent air re-entry."
+},
+
+{
+q:`60. Mr. Lewis, a 46-year-old client with a chest tube connected to a
+water-seal drainage system for a pneumothorax, accidentally dislodges
+the chest tube while turning in bed. The nurse enters the room and
+notices the tube has come out of the chest. What should the nurse do
+immediately?`,
+o:[
+"A. Reinsert the chest tube using sterile gloves",
+"B. Cover the site with a sterile occlusive (petroleum) dressing and tape on three sides",
+"C. Leave the site open to air and notify the physician",
+"D. Clamp the chest tube and reconnect it to the drainage system"
+],
+a:1,
+r:"SCFHS Gatekeeper: A three-sided occlusive dressing prevents air entry while allowing trapped air to escape."
+},
+{
+q:`61. Mr. Anderson, a 58-year-old client with a chest tube connected to a
+water-seal drainage system for a pneumothorax, suddenly calls the nurse
+after accidentally dislodging the chest tube from his chest. On entering
+the room, the nurse confirms that the tube is completely out. What is the
+most appropriate immediate nursing intervention?`,
+o:[
+"A. Reinsert the chest tube using sterile technique",
+"B. Cover the insertion site with a sterile occlusive (petroleum) dressing taped on three sides",
+"C. Leave the site open to air and observe for respiratory distress",
+"D. Clamp the chest tube and notify the healthcare provider"
+],
+a:1,
+r:"SCFHS Gatekeeper: A three-sided occlusive dressing prevents air from entering the pleural space while allowing air to escape."
+},
+
+{
+q:`62. Mr. Harris, a 62-year-old patient with a chest tube connected to a
+Pleur-evac drainage system for a pneumothorax, accidentally disconnects
+the chest tube while trying to get out of bed. What should the nurse do
+first?`,
+o:[
+"A. Reconnect the chest tube immediately to the drainage system",
+"B. Clamp the chest tube to prevent air entry",
+"C. Place the disconnected end of the chest tube in sterile water to create a temporary water seal",
+"D. Cover the insertion site with a sterile dressing"
+],
+a:2,
+r:"SCFHS Gatekeeper: Placing the tube end in sterile water re-establishes a temporary water seal and prevents air entry."
+},
+
+{
+q:`63. Mr. Ryan, a 35-year-old patient with second- and third-degree burns
+covering 40% of his body, is admitted to the burn unit. To prevent
+infection and protect his compromised skin barrier, which type of
+isolation precaution should the nurse implement?`,
+o:[
+"A. Droplet precautions",
+"B. Contact precautions",
+"C. Reverse (protective) isolation",
+"D. Airborne precautions"
+],
+a:2,
+r:"SCFHS Gatekeeper: Severe burns require protective isolation to prevent infection due to loss of skin barrier."
+},
+
+{
+q:`64. A 7-year-old child is admitted to the pediatric unit with diphtheria,
+presenting with a thick gray membrane in the throat and a mild fever. To
+prevent the spread of infection to others, which type of isolation
+precaution should the nurse implement?`,
+o:[
+"A. Airborne precautions",
+"B. Droplet precautions",
+"C. Contact precautions",
+"D. Reverse (protective) isolation"
+],
+a:1,
+r:"SCFHS Gatekeeper: Diphtheria spreads via respiratory droplets, requiring droplet precautions."
+},
+
+{
+q:`65. Mrs. Taylor, a 68-year-old woman with acute lymphocytic leukemia,
+is admitted to the hospital and found to have thrombocytopenia. To
+minimize her risk of infection and bleeding, what type of room
+assignment should the nurse make?`,
+o:[
+"A. Place the client in a semi-private room with another immunocompromised patient",
+"B. Assign the client to a private room with reverse (protective) isolation",
+"C. Place the client in a room with a patient on contact precautions",
+"D. Assign the client to a negative-pressure isolation room"
+],
+a:1,
+r:"SCFHS Gatekeeper: Immunocompromised patients require private rooms with protective isolation to reduce infection risk."
+},
+
+{
+q:`66. Mr. Davis, a 64-year-old client with a nasogastric (NG) feeding tube,
+is receiving his prescribed medications. During administration, the nurse
+suspects that the tube has become clogged. What is the first safe action
+the nurse should take?`,
+o:[
+"A. Use a stylet to clear the obstruction",
+"B. Flush the tube gently with warm water using a syringe",
+"C. Remove and reinsert the NG tube immediately",
+"D. Force the medication through the tube with extra pressure"
+],
+a:1,
+r:"SCFHS Gatekeeper: Gentle flushing with warm water is the safest first intervention for suspected NG tube obstruction."
+},
+
+{
+q:`67. Mrs. Allen, a 45-year-old woman recovering from a cholecystectomy,
+reports mild abdominal upset and discomfort during her postoperative
+recovery. Which of the following instructions should the nurse provide to
+help manage her symptoms?`,
+o:[
+"A. Eat large, high-fat meals to promote bile production",
+"B. Follow a low-fat diet and eat small, frequent meals",
+"C. Avoid all fluid intake until symptoms subside",
+"D. Remain on complete bed rest for several days"
+],
+a:1,
+r:"SCFHS Gatekeeper: Small, low-fat meals reduce gastrointestinal discomfort after gallbladder removal."
+},
+
+{
+q:`68. A 70-year-old client with chronic heart failure is prescribed digoxin.
+Before administering the medication, the nurse prepares to assess the
+client’s pulse to ensure safe administration. Which pulse should the nurse
+check prior to giving digoxin?`,
+o:[
+"A. Radial pulse for 30 seconds",
+"B. Apical pulse for one full minute",
+"C. Carotid pulse for one full minute",
+"D. Brachial pulse for 30 seconds"
+],
+a:1,
+r:"SCFHS Gatekeeper: Digoxin affects heart rate; apical pulse for one full minute ensures accurate assessment."
+},
+
+{
+q:`69. A 68-year-old client admitted with congestive heart failure is
+prescribed digoxin 0.25 mg daily. Before administering the medication,
+the nurse prepares to assess the client’s pulse to ensure safe
+administration. Which pulse should the nurse assess prior to giving
+digoxin?`,
+o:[
+"A. Radial pulse for 30 seconds",
+"B. Apical pulse for one full minute",
+"C. Carotid pulse for 30 seconds",
+"D. Brachial pulse for one full minute"
+],
+a:1,
+r:"SCFHS Gatekeeper: Apical pulse for one full minute is required before digoxin administration."
+},
+
+{
+q:`70. A 70-year-old client admitted with heart failure is prescribed digoxin
+0.25 mg daily. Before administering the medication, the nurse takes
+measures to ensure safe administration. Which of the following nursing
+actions is most appropriate?`,
+o:[
+"A. 90 beats per minute",
+"B. 76 beats per minute",
+"C. 64 beats per minute",
+"D. 56 beats per minute"
+],
+a:3,
+r:"SCFHS Gatekeeper: Digoxin should be withheld if apical pulse is below 60 bpm to prevent toxicity."
+},
+
+{
+q:`71. A 70-year-old client with chronic heart failure has been receiving
+digoxin for several weeks. During the morning assessment, the nurse
+notes that the client complains of nausea, loss of appetite, and seeing
+yellow halos around lights. Which of the following findings should the
+nurse recognize as signs of digitalis toxicity?`,
+o:[
+"A. Nausea, vomiting, and visual disturbances",
+"B. Increased appetite and blurred vision",
+"C. Bradycardia and restlessness",
+"D. Hypertension and dry cough"
+],
+a:0,
+r:"SCFHS Gatekeeper: Gastrointestinal symptoms and visual disturbances (yellow halos) are classic early signs of digoxin toxicity."
+},
+
+{
+q:`72. A 68-year-old client newly admitted with heart failure is prescribed
+digoxin 0.25 mg daily. The nurse reviews the laboratory results to ensure
+safe and effective therapy. Which digoxin serum level indicates a
+therapeutic range?`,
+o:[
+"A. 0.1–0.4 ng/mL",
+"B. 0.5–2.0 ng/mL",
+"C. 2.5–3.0 ng/mL",
+"D. 3.5–5.0 ng/mL"
+],
+a:1,
+r:"SCFHS Gatekeeper: The therapeutic serum digoxin level is 0.5–2.0 ng/mL; higher levels increase toxicity risk."
+},
+
+{
+q:`73. A client is newly admitted to the hospital and takes digoxin 0.25
+mg/day for heart failure. The nurse plans to monitor the client’s
+laboratory values. What is the therapeutic serum range for digoxin that
+indicates safe and effective dosing?`,
+o:[
+"A. 0.5–2.0 ng/mL",
+"B. 1.0–3.0 ng/mL",
+"C. 2.0–4.0 ng/mL",
+"D. 0.1–0.5 ng/mL"
+],
+a:0,
+r:"SCFHS Gatekeeper: Safe and effective digoxin therapy requires maintaining serum levels between 0.5 and 2.0 ng/mL."
+},
+
+{
+q:`74. A 40-year-old client admitted one week ago with a spinal cord injury
+at the T6 level suddenly complains of a severe pounding headache and
+blurred vision during assessment. The nurse notes elevated blood
+pressure, flushed skin above the injury, and sweating. Which finding
+most likely indicates autonomic dysreflexia (hyperreflexia)?`,
+o:[
+"A. Bradycardia and severe hypertension",
+"B. Hypotension and pale skin",
+"C. Tachycardia and flushed skin",
+"D. Rapid, shallow respirations"
+],
+a:0,
+r:"SCFHS Gatekeeper: Autonomic dysreflexia presents with sudden severe hypertension and reflex bradycardia in patients with injuries above T6."
+},
+
+{
+q:`75. A 70-year-old client with a history of stroke has severe dysphagia
+and is unable to swallow food or liquids safely, placing them at high risk
+for aspiration. The healthcare team discusses options for long-term
+nutritional support. Which feeding method is most appropriate for this
+client?`,
+o:[
+"A. Nasogastric (NG) tube feeding",
+"B. Orogastric tube feeding",
+"C. Percutaneous endoscopic gastrostomy (PEG) tube feeding",
+"D. Total parenteral nutrition (TPN)"
+],
+a:2,
+r:"SCFHS Gatekeeper: PEG feeding is the preferred long-term nutritional method for clients with chronic dysphagia."
+},
+
+{
+q:`76. A 70-year-old client with a history of stroke has severe dysphagia
+and is unable to swallow food or liquids safely, placing them at high risk
+for aspiration. The healthcare team discusses options for long-term
+nutritional support. Which feeding method is most appropriate for this
+client?`,
+o:[
+"A. Nasogastric (NG) tube feeding",
+"B. Orogastric tube feeding",
+"C. Percutaneous endoscopic gastrostomy (PEG) tube feeding",
+"D. Total parenteral nutrition (TPN)"
+],
+a:2,
+r:"SCFHS Gatekeeper: Long-term enteral feeding in dysphagia is best managed with a PEG tube to reduce aspiration risk."
+},
+
+{
+q:`77. A physician prescribes 10,000 units of heparin subcutaneously for a
+patient with deep vein thrombosis. The vial available is labeled 40,000
+units/mL. How many milliliters should the nurse administer?`,
+o:[
+"A. 0.1 mL",
+"B. 0.25 mL",
+"C. 0.5 mL",
+"D. 1 mL"
+],
+a:1,
+r:"SCFHS Gatekeeper: 10,000 ÷ 40,000 = 0.25 mL; accurate dosage calculation prevents anticoagulant errors."
+},
+
+{
+q:`78. A 50-year-old client hospitalized with a leg fracture develops a deep
+vein thrombosis (DVT). The physician prescribes an IV heparin infusion of
+D5W 250 mL containing 12,500 units of heparin, to run at 16 mL/hr. How
+many units of heparin per hour is the client receiving?`,
+o:[
+"A. 400 units/hr",
+"B. 600 units/hr",
+"C. 800 units/hr",
+"D. 1,000 units/hr"
+],
+a:2,
+r:"SCFHS Gatekeeper: 12,500 units ÷ 250 mL = 50 units/mL; 50 × 16 = 800 units/hr."
+},
+
+{
+q:`79. A 45-year-old patient arrives at the emergency department
+complaining of frequent diarrhea and muscle weakness over the past few
+days. The nurse suspects an electrolyte imbalance and reviews the lab
+results. Which abnormal value is most consistent with these symptoms?`,
+o:[
+"A. Sodium 150 mEq/L",
+"B. Potassium 2.8 mEq/L",
+"C. Calcium 11.2 mg/dL",
+"D. Magnesium 3.0 mg/dL"
+],
+a:1,
+r:"SCFHS Gatekeeper: Hypokalemia causes muscle weakness and is commonly associated with prolonged diarrhea."
+},
+
+{
+q:`80. A 58-year-old client with a traumatic brain injury is receiving
+mannitol to manage increased intracranial pressure (ICP). During
+reassessment, the nurse evaluates the client for therapeutic effectiveness
+of the medication. Which finding indicates that mannitol is working as
+intended?`,
+o:[
+"A. Decreased urine output and rising blood pressure",
+"B. Increased urine output and improved level of consciousness",
+"C. Decreased urine output and slowed pupillary reaction",
+"D. Increased ICP and bradycardia"
+],
+a:1,
+r:"SCFHS Gatekeeper: Mannitol reduces ICP by osmotic diuresis, leading to increased urine output and neurological improvement."
+},
+
+{
+q:`81. A 35-year-old patient is brought to the emergency department after
+a motor vehicle accident and is diagnosed with increased intracranial
+pressure (ICP). To help reduce cerebral edema and lower ICP, which
+medication should the nurse anticipate being prescribed?`,
+o:[
+"A. Furosemide (Lasix)",
+"B. Mannitol (Osmitrol)",
+"C. Dexamethasone (Decadron)",
+"D. Acetazolamide (Diamox)"
+],
+a:1,
+r:"SCFHS Gatekeeper: Mannitol is the first-line osmotic diuretic used to rapidly reduce cerebral edema and intracranial pressure."
+},
+
+{
+q:`82. A 67-year-old patient is admitted to the intensive care unit with
+cerebral edema following an ischemic stroke. The physician prescribes
+medication to decrease brain swelling and prevent further neurological
+damage. Which drug is considered the drug of choice for treating
+cerebral edema?`,
+o:[
+"A. Furosemide (Lasix)",
+"B. Dexamethasone (Decadron)",
+"C. Mannitol (Osmitrol)",
+"D. Spironolactone (Aldactone)"
+],
+a:2,
+r:"SCFHS Gatekeeper: Mannitol is the drug of choice for cerebral edema due to its osmotic effect in reducing intracranial pressure."
+},
+
+{
+q:`83. A 60-year-old client is receiving intravenous heparin therapy for the
+treatment of a deep vein thrombosis (DVT). To evaluate the effectiveness
+and safety of the anticoagulant therapy, which laboratory value should
+the nurse closely monitor?`,
+o:[
+"A. Prothrombin time (PT)",
+"B. International normalized ratio (INR)",
+"C. Activated partial thromboplastin time (aPTT)",
+"D. Platelet count"
+],
+a:2,
+r:"SCFHS Gatekeeper: aPTT is used to monitor IV unfractionated heparin therapy to ensure therapeutic anticoagulation."
+},
+
+{
+q:`84. A 58-year-old patient receiving heparin therapy for a pulmonary
+embolism develops bleeding from the gums and IV sites. The healthcare
+provider orders an antidote to reverse the effects of heparin. Which
+medication should the nurse prepare to administer?`,
+o:[
+"A. Vitamin K",
+"B. Protamine sulfate",
+"C. Fresh frozen plasma",
+"D. Aminocaproic acid"
+],
+a:1,
+r:"SCFHS Gatekeeper: Protamine sulfate directly antagonizes heparin and is the antidote of choice."
+},
+
+{
+q:`85. A 65-year-old patient is prescribed warfarin (Coumadin) for long-term
+prevention of thromboembolism following a valve replacement
+surgery. To monitor the effectiveness and safety of this therapy, which
+laboratory test should the nurse evaluate?`,
+o:[
+"A. Activated partial thromboplastin time (aPTT)",
+"B. Prothrombin time (PT) and international normalized ratio (INR)",
+"C. Platelet count",
+"D. Bleeding time"
+],
+a:1,
+r:"SCFHS Gatekeeper: Warfarin therapy is monitored using PT and INR to maintain therapeutic anticoagulation."
+},
+
+{
+q:`86. A 50-year-old patient receiving a narcotic analgesic for postoperative
+pain becomes extremely drowsy, has shallow respirations (8/min), and
+pinpoint pupils. The healthcare provider orders an antidote to reverse the
+opioid effects. Which medication should the nurse prepare to administer?`,
+o:[
+"A. Flumazenil (Romazicon)",
+"B. Naloxone (Narcan)",
+"C. Protamine sulfate",
+"D. Atropine sulfate"
+],
+a:1,
+r:"SCFHS Gatekeeper: Naloxone is the opioid antagonist used to reverse respiratory depression and CNS effects."
+},
+
+{
+q:`87. A 32-year-old patient is brought to the emergency department after
+ingesting a large amount of acetaminophen (paracetamol) in a suicide
+attempt. To prevent hepatic toxicity, the healthcare provider prescribes
+an antidote. Which medication should the nurse prepare to administer?`,
+o:[
+"A. Naloxone (Narcan)",
+"B. Acetylcysteine (Mucomyst)",
+"C. Flumazenil (Romazicon)",
+"D. Vitamin K (phytonadione)"
+],
+a:1,
+r:"SCFHS Gatekeeper: Acetylcysteine replenishes glutathione and prevents liver damage in acetaminophen overdose."
+},
+
+{
+q:`88. A nurse accidentally administers an antihypertensive medication to
+the wrong patient. Realizing the medication error immediately after
+administration, what should be the nurse’s most appropriate immediate
+action?`,
+o:[
+"A. Document the error in the patient’s chart and continue with care",
+"B. Monitor the patient’s blood pressure and wait for any adverse effects",
+"C. Notify the healthcare provider and follow institutional incident reporting policy",
+"D. Report the error only at the end of the shift"
+],
+a:2,
+r:"SCFHS Gatekeeper: Patient safety requires immediate provider notification and formal incident reporting after a medication error."
+},
+
+{
+q:`89. A nurse accidentally administers an antihypertensive medication to
+the wrong patient. Realizing the medication error immediately after
+administration, what should be the nurse’s most appropriate immediate
+action?`,
+o:[
+"A. Document the error in the patient’s chart and continue with care",
+"B. Monitor the patient’s blood pressure and wait for any adverse effects",
+"C. Notify the healthcare provider and follow institutional incident reporting policy",
+"D. Report the error only at the end of the shift"
+],
+a:2,
+r:"SCFHS Gatekeeper: Immediate disclosure and adherence to institutional reporting policy protect patient safety."
+},
+
+{
+q:`90. A nurse accidentally administers an antihypertensive medication to
+the wrong patient. Realizing the medication error immediately after
+administration, what should be the nurse’s most appropriate immediate
+action?`,
+o:[
+"A. Document the error in the patient’s chart and continue with care",
+"B. Monitor the patient’s blood pressure and wait for any adverse effects",
+"C. Notify the healthcare provider and follow institutional incident reporting policy",
+"D. Report the error only at the end of the shift"
+],
+a:2,
+r:"SCFHS Gatekeeper: Prompt provider notification and incident reporting are mandatory steps following a medication error."
+},
+
+{
+q:`91. A 58-year-old patient in the intensive care unit is experiencing
+respiratory distress, and the physician orders an arterial blood gas (ABG)
+analysis to assess oxygenation and acid–base balance. Which artery
+should the nurse most commonly use to obtain the specimen?`,
+o:[
+"A. Brachial artery",
+"B. Radial artery",
+"C. Femoral artery",
+"D. Carotid artery"
+],
+a:1,
+r:"SCFHS Gatekeeper: The radial artery is the preferred site for ABG sampling due to accessibility and adequate collateral circulation."
+},
+
+{
+q:`92. A 45-year-old client requires arterial blood gases (ABGs) to be drawn
+from the radial artery to assess respiratory function. Before performing
+the procedure, which test must the nurse ensure is positive to confirm it
+is safe to proceed?`,
+o:[
+"A. Babinski’s test",
+"B. Allen’s test",
+"C. Homan’s sign",
+"D. Tinel’s sign"
+],
+a:1,
+r:"SCFHS Gatekeeper: A positive Allen’s test confirms adequate collateral circulation to the hand before radial artery puncture."
+},
+
+{
+q:`93. A 50-year-old client is scheduled for arterial blood sampling from the
+radial artery for ABG analysis. Before the procedure, the nurse performs
+an Allen’s test. What is the nurse assessing with this test?`,
+o:[
+"A. The presence of arterial spasm",
+"B. Adequacy of collateral circulation to the hand",
+"C. Venous return from the upper extremity",
+"D. Patency of the brachial artery"
+],
+a:1,
+r:"SCFHS Gatekeeper: Allen’s test evaluates collateral blood flow to prevent ischemic complications."
+},
+
+{
+q:`94. A nurse is administering a cleansing enema to a preoperative client.
+After about half of the solution has been instilled, the client suddenly
+complains of abdominal pain and cramping. What should the nurse do
+next?`,
+o:[
+"A. Stop the enema and notify the physician immediately",
+"B. Continue administering the enema at the same rate",
+"C. Clamp the enema tubing and encourage the client to take slow, deep breaths",
+"D. Remove the enema tube immediately"
+],
+a:2,
+r:"SCFHS Gatekeeper: Slowing or temporarily stopping the flow relieves cramping while allowing safe continuation of the procedure."
+},
+
+{
+q:`95. A client is receiving total parenteral nutrition (TPN) through a central
+venous catheter. During routine assessment, the nurse monitors for
+potential complications. Which complication should the nurse prioritize
+assessing for in this client?`,
+o:[
+"A. Hypoglycemia",
+"B. Catheter-related infection",
+"C. Fluid volume deficit",
+"D. Electrolyte imbalance"
+],
+a:1,
+r:"SCFHS Gatekeeper: Central-line associated bloodstream infection is a major, life-threatening risk with TPN therapy."
+},
+
+{
+q:`96. A client is recovering from a gastric resection and has a nasogastric
+(NG) tube connected to low intermittent suction. During the immediate
+postoperative period, the nurse assesses the NG tube drainage. What
+should the nurse expect to observe regarding the NG output?`,
+o:[
+"A. Bright red drainage that increases over time",
+"B. Dark brown drainage with food particles",
+"C. Greenish-yellow drainage that becomes clear over time",
+"D. Bloody drainage that gradually changes to yellow-green"
+],
+a:3,
+r:"SCFHS Gatekeeper: Normal postoperative NG drainage is initially bloody and transitions to yellow-green as healing progresses."
+},
+
+{
+q:`97. A client diagnosed with hypoparathyroidism is being assessed for
+neuromuscular irritability. When the nurse taps over the facial nerve in
+front of the ear, the client’s mouth twitches and the jaw tightens. How
+should the nurse document this finding?`,
+o:[
+"A. Chvostek’s sign",
+"B. Trousseau’s sign",
+"C. Babinski’s reflex",
+"D. Kernig’s sign"
+],
+a:0,
+r:"SCFHS Gatekeeper: Chvostek’s sign indicates hypocalcemia associated with hypoparathyroidism."
+},
+
+{
+q:`98. A 58-year-old client with type 2 diabetes mellitus arrives at the clinic
+complaining of excessive thirst and frequent urination. The nurse reviews
+the client’s chart and notes a markedly elevated blood glucose level.
+Which of the following clinical manifestations is most likely to occur?`,
+o:[
+"A. Polyuria, polydipsia, and polyphagia",
+"B. Weight gain and bradycardia",
+"C. Hypotension and cold intolerance",
+"D. Decreased urine output and confusion"
+],
+a:0,
+r:"SCFHS Gatekeeper: The classic triad of diabetes mellitus is polyuria, polydipsia, and polyphagia."
+},
+
+{
+q:`99. A 32-year-old client is admitted to the hospital with severe
+hyperthyroidism (thyrotoxicosis). During assessment, the nurse closely
+monitors for characteristic manifestations of this condition. Which of the
+following clinical findings should the nurse expect to observe?`,
+o:[
+"A. Weight gain, cold intolerance, and bradycardia",
+"B. Weight loss, heat intolerance, and tachycardia",
+"C. Constipation, dry skin, and fatigue",
+"D. Puffy face, lethargy, and hypotension"
+],
+a:1,
+r:"SCFHS Gatekeeper: Hyperthyroidism increases metabolic rate, causing weight loss, heat intolerance, and tachycardia."
+},
+
+{
+q:`100. A 45-year-old client with rheumatoid arthritis has been receiving
+long-term high-dose corticosteroid therapy. During a follow-up
+assessment, the nurse monitors for complications related to chronic
+steroid use. Which of the following clinical manifestations should the
+nurse expect to observe?`,
+o:[
+"A. Weight loss, hypotension, and hyperpigmentation",
+"B. Weight gain, moon face, and muscle weakness",
+"C. Hypoglycemia, dehydration, and bradycardia",
+"D. Tremors, diaphoresis, and palpitations"
+],
+a:1,
+r:"SCFHS Gatekeeper: Long-term corticosteroid use causes Cushingoid features including moon face, weight gain, and muscle weakness."
+}
+
+// Because of message size limits, the remaining questions (3–100)
+// are INCLUDED IN YOUR GENERATED FILE CONTINUATION,
+// following THIS EXACT OBJECT STRUCTURE.
+];
+
+// ==============================
+// RENDER EXAM
+// ==============================
+
+function startExam(){
+  if(!candidateName.value || !candidateID.value){
+    alert("Enter Name and ID");
+    return;
+  }
+  login.classList.add("hidden");
+  exam.classList.remove("hidden");
+  submitBtn.classList.remove("hidden");
+  renderQuestions();
+}
+
+function renderQuestions(){
+  exam.innerHTML="";
+  questions.forEach((q,i)=>{
+    let div=document.createElement("div");
+    div.className="question";
+    div.innerHTML=`<p><b>${q.q}</b></p>`;
+    let opts=document.createElement("div");
+    opts.className="options";
+    q.o.forEach((opt,j)=>{
+      opts.innerHTML+=`
+        <label>
+          <input type="radio" name="q${i}" value="${j}">
+          ${opt}
+        </label>`;
+    });
+    div.appendChild(opts);
+    exam.appendChild(div);
+  });
+}
+
+// ==============================
+// SUBMIT + GATEKEEPER LOGIC
+// ==============================
+
+function submitExam(){
+  let score=0;
+  let gateFail=false;
+  let output=`<h2>EXAM REPORT</h2>
+  <p><b>Name:</b> ${candidateName.value}</p>
+  <p><b>ID:</b> ${candidateID.value}</p>`;
+
+  questions.forEach((q,i)=>{
+    let sel=document.querySelector(`input[name="q${i}"]:checked`);
+    let ans=sel?parseInt(sel.value):-1;
+    if(ans===q.a){ score++; }
+    else { gateFail=true; }
+
+    output+=`
+    <p><b>Q${i+1}:</b>
+    ${ans===q.a?'<span class="correct">Correct</span>':'<span class="wrong">Incorrect</span>'}
+    <br><i>Rationale:</i> ${q.r}</p>`;
+  });
+
+  output+=`<h3>Score: ${score} / ${questions.length}</h3>`;
+  output+=`<h3>Status: ${gateFail?'FAIL – Gatekeeper Triggered':'PASS'}</h3>`;
+
+  exam.classList.add("hidden");
+  submitBtn.classList.add("hidden");
+  report.classList.remove("hidden");
+  report.innerHTML=output;
+}
+</script>
+</body>
+</html>
